@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "income-tax-brackets"
+version = "0.1.0"
+description = "Calculate income tax using progressive tax brackets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.urls]
+"Source Code" = "https://github.com/nochulu/culture_dev"
