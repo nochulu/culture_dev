@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor "Отправитель" as Sender
+actor "Получатель"  as Receiver
+actor "Почтовый\nсервис" as EmailService <<external>>
+
+rectangle "Система передачи файлов" {
+    usecase "Загрузить файл"              as UC1
+    usecase "Указать получателя"          as UC2
+    usecase "Отправить файл"              as UC3
+    usecase "Сохранить в облако"          as UC4
+    usecase "Отправить email-уведомление" as UC5
+    usecase "Скачать файл"               as UC6
+}
+
+Sender --> UC1
+Sender --> UC2
+Sender --> UC3
+
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+
+EmailService --> UC5
+
+Receiver --> UC6
+UC5 ..> UC6 : <<extend>>
+
+@enduml
