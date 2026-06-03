@@ -1,0 +1,29 @@
+@startuml
+title Передача файла — sequence diagram
+
+actor       Отправитель  as Sender
+participant "Система"    as System
+participant "Облако"     as Cloud
+participant "Почта"      as Email
+actor       Получатель   as Receiver
+
+Sender -> System : загрузить файл + указать получателя
+activate System
+
+System -> Cloud : сохранить файл
+activate Cloud
+Cloud --> System : ссылка на файл
+deactivate Cloud
+
+System -> Email : отправить уведомление (ссылка)
+activate Email
+Email --> Receiver : письмо со ссылкой
+deactivate Email
+
+System --> Sender : подтверждение отправки
+deactivate System
+
+Receiver -> Cloud : скачать файл по ссылке
+Cloud --> Receiver : файл
+
+@enduml
